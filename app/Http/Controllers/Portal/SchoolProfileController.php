@@ -94,28 +94,28 @@ class SchoolProfileController extends Controller
 
         if ($request->hasFile('school_logo')) {
             if ($profile->school_logo) {
-                Storage::disk('public')->delete($profile->school_logo);
+                Storage::disk('s3')->delete($profile->school_logo);
             }
-            $validated['school_logo'] = $request->file('school_logo')->store('school', 'public');
+            $validated['school_logo'] = $request->file('school_logo')->store('school', 's3');
         }
 
         if ($request->boolean('remove_hero_image') && !$request->hasFile('hero_image')) {
             if ($profile->hero_image) {
-                Storage::disk('public')->delete($profile->hero_image);
+                Storage::disk('s3')->delete($profile->hero_image);
             }
             $validated['hero_image'] = null;
         } elseif ($request->hasFile('hero_image')) {
             if ($profile->hero_image) {
-                Storage::disk('public')->delete($profile->hero_image);
+                Storage::disk('s3')->delete($profile->hero_image);
             }
-            $validated['hero_image'] = $request->file('hero_image')->store('school', 'public');
+            $validated['hero_image'] = $request->file('hero_image')->store('school', 's3');
         }
 
         if ($request->hasFile('principal_photo')) {
             if ($profile->principal_photo) {
-                Storage::disk('public')->delete($profile->principal_photo);
+                Storage::disk('s3')->delete($profile->principal_photo);
             }
-            $validated['principal_photo'] = $request->file('principal_photo')->store('school', 'public');
+            $validated['principal_photo'] = $request->file('principal_photo')->store('school', 's3');
         }
 
         $profile->update($validated);

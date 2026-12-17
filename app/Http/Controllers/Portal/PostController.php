@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Portal;
 
+
+
+
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\User;
@@ -48,7 +51,7 @@ class PostController extends Controller
         $validated['published_at'] = $validated['status'] === 'published' ? now() : null;
 
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('posts', 'public');
+            $validated['image'] = $request->file('image')->store('posts', 's3');
         }
 
         Post::create($validated);
@@ -79,9 +82,10 @@ class PostController extends Controller
 
         if ($request->hasFile('image')) {
             if ($post->image) {
-                Storage::disk('public')->delete($post->image);
+                Storage::disk('s3')->delete($post->image);
             }
-            $validated['image'] = $request->file('image')->store('posts', 'public');
+
+            $validated['image'] = $request->file('image')->store('posts', 's3');
         }
 
         $post->update($validated);
@@ -109,7 +113,7 @@ class PostController extends Controller
         abort_if($user->role !== 'admin' && $post->user_id !== $user->id, 403);
 
         if ($post->image) {
-            Storage::disk('public')->delete($post->image);
+            Storage::disk('s3')->delete($post->image);
         }
 
         $post->delete();

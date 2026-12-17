@@ -18,7 +18,7 @@
                         @if($profile->school_logo)
                             <div style="background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%); background-size: 12px 12px; background-position: 0 0, 0 6px, 6px -6px, -6px 0;"
                                  class="w-14 h-14 rounded-xl border border-slate-200 p-1 flex items-center justify-center shrink-0">
-                                <img src="{{ asset('storage/' . $profile->school_logo) }}" alt="Logo Saat Ini" class="w-full h-full object-contain">
+                                <img src="{{ Storage::disk('s3')->url($profile->school_logo) }}" alt="Logo Saat Ini" class="w-full h-full object-contain">
                             </div>
                         @else
                             <div class="w-14 h-14 rounded-xl bg-[#0B1E3B] text-[#D9A536] flex items-center justify-center font-bold shrink-0">PS</div>
@@ -126,7 +126,7 @@
                     <label class="block text-sm font-bold text-[#0B1E3B] mb-1">Foto Gedung / Banner Utama (Maks. 5MB)</label>
                     @if($profile->hero_image)
                         <div class="mb-2 flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <img src="{{ asset('storage/' . $profile->hero_image) }}" alt="Banner Saat Ini" class="w-24 h-14 rounded-lg object-cover shrink-0 border border-slate-200">
+                            <img src="{{ Storage::disk('s3')->url($profile->hero_image) }}" alt="Banner Saat Ini" class="w-24 h-14 rounded-lg object-cover shrink-0 border border-slate-200">
                             <div class="text-xs">
                                 <p class="font-bold text-emerald-700">✓ Banner terpasang</p>
                                 <label class="inline-flex items-center gap-1.5 text-red-600 font-semibold mt-1 cursor-pointer">

@@ -57,14 +57,14 @@ class ExtracurricularController extends Controller
 
         if ($request->boolean('remove_ekskul_bg') && !$request->hasFile('ekskul_bg_image')) {
             if ($profile->ekskul_bg_image) {
-                Storage::disk('public')->delete($profile->ekskul_bg_image);
+                Storage::disk('s3')->delete($profile->ekskul_bg_image);
             }
             $validated['ekskul_bg_image'] = null;
         } elseif ($request->hasFile('ekskul_bg_image')) {
             if ($profile->ekskul_bg_image) {
-                Storage::disk('public')->delete($profile->ekskul_bg_image);
+                Storage::disk('s3')->delete($profile->ekskul_bg_image);
             }
-            $validated['ekskul_bg_image'] = $request->file('ekskul_bg_image')->store('school', 'public');
+            $validated['ekskul_bg_image'] = $request->file('ekskul_bg_image')->store('school', 's3');
         }
 
         // Pastikan hanya kolom yang sudah ada di tabel yang diupdate
@@ -110,16 +110,16 @@ class ExtracurricularController extends Controller
         ]);
 
         if ($request->hasFile('logo')) {
-            $validated['logo'] = $request->file('logo')->store('extracurriculars/logos', 'public');
+            $validated['logo'] = $request->file('logo')->store('extracurriculars/logos', 's3');
         }
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('extracurriculars/images', 'public');
+            $validated['image'] = $request->file('image')->store('extracurriculars/images', 's3');
         }
 
         $galleryPaths = [];
         if ($request->hasFile('gallery')) {
             foreach ($request->file('gallery') as $file) {
-                $galleryPaths[] = $file->store('extracurriculars/gallery', 'public');
+                $galleryPaths[] = $file->store('extracurriculars/gallery', 's3');
             }
         }
         $validated['gallery'] = $galleryPaths;
@@ -149,15 +149,15 @@ class ExtracurricularController extends Controller
 
         if ($request->hasFile('logo')) {
             if ($extracurricular->logo) {
-                Storage::disk('public')->delete($extracurricular->logo);
+                Storage::disk('s3')->delete($extracurricular->logo);
             }
-            $validated['logo'] = $request->file('logo')->store('extracurriculars/logos', 'public');
+            $validated['logo'] = $request->file('logo')->store('extracurriculars/logos', 's3');
         }
         if ($request->hasFile('image')) {
             if ($extracurricular->image) {
-                Storage::disk('public')->delete($extracurricular->image);
+                Storage::disk('s3')->delete($extracurricular->image);
             }
-            $validated['image'] = $request->file('image')->store('extracurriculars/images', 'public');
+            $validated['image'] = $request->file('image')->store('extracurriculars/images', 's3');
         }
 
         $currentGallery = is_array($extracurricular->gallery) ? $extracurricular->gallery : [];
@@ -165,7 +165,7 @@ class ExtracurricularController extends Controller
         if (!empty($toRemove)) {
             foreach ($toRemove as $removePath) {
                 if (in_array($removePath, $currentGallery, true)) {
-                    Storage::disk('public')->delete($removePath);
+                    Storage::disk('s3')->delete($removePath);
                     $currentGallery = array_values(array_diff($currentGallery, [$removePath]));
                 }
             }
@@ -173,7 +173,7 @@ class ExtracurricularController extends Controller
 
         if ($request->hasFile('gallery')) {
             foreach ($request->file('gallery') as $file) {
-                $currentGallery[] = $file->store('extracurriculars/gallery', 'public');
+                $currentGallery[] = $file->store('extracurriculars/gallery', 's3');
             }
         }
         $validated['gallery'] = $currentGallery;
@@ -186,14 +186,14 @@ class ExtracurricularController extends Controller
     public function destroy(Extracurricular $extracurricular)
     {
         if ($extracurricular->logo) {
-            Storage::disk('public')->delete($extracurricular->logo);
+            Storage::disk('s3')->delete($extracurricular->logo);
         }
         if ($extracurricular->image) {
-            Storage::disk('public')->delete($extracurricular->image);
+            Storage::disk('s3')->delete($extracurricular->image);
         }
         if (is_array($extracurricular->gallery)) {
             foreach ($extracurricular->gallery as $path) {
-                Storage::disk('public')->delete($path);
+                Storage::disk('s3')->delete($path);
             }
         }
         $extracurricular->delete();

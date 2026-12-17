@@ -77,7 +77,7 @@
                     'nip'       => $teacher->nip ?? '',
                     'subject'   => $teacher->subject,
                     'status'    => $teacher->status ?? 'Guru Tetap',
-                    'photo_url' => $teacher->photo ? asset('storage/' . $teacher->photo) : null,
+                    'photo_url' => $teacher->photo ? Storage::disk('s3')->url($teacher->photo) : null,
                     'initials'  => strtoupper(substr($teacher->name, 0, 2)),
                 ];
             @endphp
@@ -89,7 +89,7 @@
                  class="group cursor-pointer bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 hover:border-slate-300 hover:shadow-md hover:-translate-y-1 transition duration-200 flex flex-col text-left">
                 <div class="relative card-media-teacher bg-slate-200/60 flex items-center justify-center overflow-hidden">
                     @if($teacher->photo)
-                        <img src="{{ asset('storage/' . $teacher->photo) }}"
+                        <img src="{{ Storage::disk('s3')->url($teacher->photo) }}"
                              alt="{{ $teacher->name }}"
                              class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
                     @else

@@ -13,7 +13,7 @@
     @endphp
     <title>Login Portal Staf - {{ $schoolName }}</title>
     @if($profile?->school_logo)
-        <link rel="icon" href="{{ asset('storage/' . $profile->school_logo) }}">
+        <link rel="icon" href="{{ Storage::disk('s3')->url($profile->school_logo) }}">
     @endif
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
     <div class="relative min-h-screen flex flex-col justify-center items-center px-4 py-10 overflow-hidden">
         <!-- Latar Belakang Dekoratif -->
         @if($profile?->hero_image)
-            <img src="{{ asset('storage/' . $profile->hero_image) }}"
+            <img src="{{ Storage::disk('s3')->url($profile->hero_image) }}"
                  alt="{{ $schoolName }}"
                  class="absolute inset-0 w-full h-full object-cover opacity-20">
         @endif
@@ -36,7 +36,7 @@
             <a href="{{ route('home') }}" class="inline-flex flex-col items-center group">
                 @if($profile?->school_logo)
                     <div class="w-20 h-20 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-2.5 flex items-center justify-center shadow-xl group-hover:scale-105 transition">
-                        <img src="{{ asset('storage/' . $profile->school_logo) }}"
+                        <img src="{{ Storage::disk('s3')->url($profile->school_logo) }}"
                              alt="Logo {{ $schoolName }}"
                              class="w-full h-full object-contain">
                     </div>

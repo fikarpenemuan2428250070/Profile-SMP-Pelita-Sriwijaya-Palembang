@@ -53,7 +53,7 @@
                 <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col min-w-0">
                     <div style="background-color: var(--color-primary);" class="card-media-post flex items-center justify-center overflow-hidden shrink-0">
                         @if($post->image)
-                            <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
+                            <img src="{{ Storage::disk('s3')->url($post->image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
                         @else
                             <span style="color: var(--color-accent);" class="font-bold tracking-widest text-xs uppercase px-4 text-center">
                                 {{ $profile?->school_name ?? 'SMP Pelita Sriwijaya' }}

@@ -74,7 +74,7 @@
                         <td class="px-6 py-4 font-bold text-[#0B1E3B]">
                             <div class="flex items-center gap-3">
                                 @if($teacher->photo)
-                                <img src="{{ asset('storage/' . $teacher->photo) }}" class="w-10 h-10 rounded-full object-cover shrink-0">
+                                <img src="{{ Storage::disk('s3')->url($teacher->photo) }}" class="w-10 h-10 rounded-full object-cover shrink-0">
                                 @else
                                 <div class="w-10 h-10 rounded-full bg-[#0B1E3B] text-[#D9A536] flex items-center justify-center text-xs font-bold shrink-0">
                                     {{ strtoupper(substr($teacher->name, 0, 2)) }}

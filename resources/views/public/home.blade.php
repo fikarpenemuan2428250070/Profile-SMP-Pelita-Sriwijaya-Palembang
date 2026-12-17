@@ -11,7 +11,7 @@
 <!-- 1. HERO SECTION -->
 <section id="beranda" style="background-color: var(--color-primary);" class="relative text-white pt-16 pb-28 lg:pt-24 lg:pb-36 overflow-hidden">
     @if($profile?->hero_image)
-        <img src="{{ asset('storage/' . $profile->hero_image) }}" alt="Kampus SMP Pelita Sriwijaya" class="absolute inset-0 w-full h-full object-cover opacity-55">
+        <img src="{{ Storage::disk('s3')->url($profile->hero_image) }}" alt="Kampus SMP Pelita Sriwijaya" class="absolute inset-0 w-full h-full object-cover opacity-55">
         <div style="background: linear-gradient(95deg, rgba(11,30,59,0.90) 0%, rgba(11,30,59,0.72) 55%, rgba(11,30,59,0.42) 100%);" class="absolute inset-0"></div>
     @else
         <div style="background: linear-gradient(135deg, var(--color-primary) 20%, rgba(11,30,59,0.82) 100%);" class="absolute inset-0"></div>
@@ -82,7 +82,7 @@
                 <div class="mt-4">
                     @if($profile?->principal_photo)
                         <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-sm border border-slate-100 bg-slate-100">
-                            <img src="{{ asset('storage/' . $profile->principal_photo) }}"
+                            <img src="{{ Storage::disk('s3')->url($profile->principal_photo) }}"
                                  alt="{{ $profile->principal_name }}"
                                  class="w-full h-full object-cover object-top">
                         </div>
@@ -97,7 +97,7 @@
             @elseif($principalPhotoSize === 'medium')
                 <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-5">
                     @if($profile?->principal_photo)
-                        <img src="{{ asset('storage/' . $profile->principal_photo) }}"
+                        <img src="{{ Storage::disk('s3')->url($profile->principal_photo) }}"
                              alt="{{ $profile->principal_name }}"
                              class="w-32 h-40 sm:w-36 sm:h-44 rounded-2xl object-cover object-top shadow-sm shrink-0">
                     @else
@@ -111,7 +111,7 @@
             @else
                 <div class="mt-5 flex items-center gap-4">
                     @if($profile?->principal_photo)
-                        <img src="{{ asset('storage/' . $profile->principal_photo) }}"
+                        <img src="{{ Storage::disk('s3')->url($profile->principal_photo) }}"
                              alt="{{ $profile->principal_name }}"
                              class="w-24 h-24 rounded-2xl object-cover object-top shrink-0">
                     @else
@@ -200,7 +200,7 @@
                         'nip'       => $teacher->nip ?? '',
                         'subject'   => $teacher->subject,
                         'status'    => $teacher->status ?? 'Guru Tetap',
-                        'photo_url' => $teacher->photo ? asset('storage/' . $teacher->photo) : null,
+                        'photo_url' => $teacher->photo ? Storage::disk('s3')->url($teacher->photo) : null,
                         'initials'  => strtoupper(substr($teacher->name, 0, 2)),
                     ];
                 @endphp
@@ -212,7 +212,7 @@
                      class="group cursor-pointer bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 hover:border-slate-300 hover:shadow-md hover:-translate-y-1 transition duration-200 flex flex-col text-left">
                     <div class="relative card-media-teacher bg-slate-200/60 flex items-center justify-center overflow-hidden">
                         @if($teacher->photo)
-                            <img src="{{ asset('storage/' . $teacher->photo) }}" alt="{{ $teacher->name }}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
+                            <img src="{{ Storage::disk('s3')->url($teacher->photo) }}" alt="{{ $teacher->name }}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
                         @else
                             <div style="background-color: var(--color-primary); color: var(--color-accent);" class="w-20 h-20 rounded-full flex items-center justify-center font-bold text-2xl">
                                 {{ strtoupper(substr($teacher->name, 0, 2)) }}
@@ -256,7 +256,7 @@
             <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col">
                 <div style="background-color: var(--color-primary);" class="card-media-post flex items-center justify-center overflow-hidden shrink-0">
                     @if($post->image)
-                        <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
+                        <img src="{{ Storage::disk('s3')->url($post->image) }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
                     @else
                         <span style="color: var(--color-accent);" class="font-bold tracking-widest text-xs uppercase px-4 text-center">{{ $profile?->school_name ?? 'SMP Pelita Sriwijaya' }}</span>
                     @endif
@@ -317,7 +317,7 @@
     style="background-color: var(--color-primary);"
     class="relative py-20 text-white overflow-hidden">
     @if($profile?->ekskul_bg_image)
-        <img src="{{ asset('storage/' . $profile->ekskul_bg_image) }}"
+        <img src="{{ Storage::disk('s3')->url($profile->ekskul_bg_image) }}"
              alt="Background Ekstrakurikuler"
              style="opacity: 0.45;"
              class="absolute inset-0 w-full h-full object-cover">
@@ -348,7 +348,7 @@
                         'description' => $ekskul->description ?? '',
                         'schedule'    => $ekskul->schedule ?? '',
                         'advisor'     => $ekskul->advisor ?? '',
-                        'logo_url'    => $ekskul->logo ? asset('storage/' . $ekskul->logo) : null,
+                        'logo_url'    => $ekskul->logo ? Storage::disk('s3')->url($ekskul->logo) : null,
                         'photos'      => $photoUrls,
                     ];
                 @endphp
@@ -361,7 +361,7 @@
                     <div>
                         <div class="relative bg-black/30 overflow-hidden flex items-center justify-center card-media-ekskul">
                             @if($ekskul->image)
-                                <img src="{{ asset('storage/' . $ekskul->image) }}"
+                                <img src="{{ Storage::disk('s3')->url($ekskul->image) }}"
                                      alt="Kegiatan {{ $ekskul->name }}"
                                      @class([
                                          'w-full h-full group-hover:scale-105 transition duration-300',
@@ -381,7 +381,7 @@
                         <div class="px-5 pb-4 relative {{ $ekskul->logo ? '' : 'pt-4' }}">
                             @if($ekskul->logo)
                                 <div class="-mt-7 mb-2.5 rounded-2xl bg-white shadow-md border-2 border-white flex items-center justify-center overflow-hidden p-1.5" style="width: 52px; height: 52px;">
-                                    <img src="{{ asset('storage/' . $ekskul->logo) }}" alt="Logo {{ $ekskul->name }}" class="w-full h-full object-contain">
+                                    <img src="{{ Storage::disk('s3')->url($ekskul->logo) }}" alt="Logo {{ $ekskul->name }}" class="w-full h-full object-contain">
                                 </div>
                             @endif
                             <h3 class="font-bold text-lg text-white clamp-1 safe-wrap">{{ $ekskul->name }}</h3>

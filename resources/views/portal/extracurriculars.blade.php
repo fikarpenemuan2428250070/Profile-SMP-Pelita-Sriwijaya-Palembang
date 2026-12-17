@@ -25,7 +25,7 @@
             'title' => old('ekskul_title', $profile?->ekskul_title ?: 'Temukan Bakat, Kembangkan Potensi'),
             'subtitle' => old('ekskul_subtitle', $profile?->ekskul_subtitle ?: 'Lebih dari sekadar belajar di kelas. Jadilah versi terbaik dirimu melalui berbagai pilihan ekstrakurikuler & organisasi SMP.'),
             'align' => old('ekskul_header_align', $profile?->ekskul_header_align ?? 'center'),
-            'bgUrl' => $profile?->ekskul_bg_image ? asset('storage/' . $profile->ekskul_bg_image) : null,
+            'bgUrl' => $profile?->ekskul_bg_image ? Storage::disk('s3')->url($profile->ekskul_bg_image) : null,
         ];
     @endphp
     <div data-config="{{ json_encode($ekskulHeaderConfig) }}"
@@ -90,7 +90,7 @@
                     @if($profile?->ekskul_bg_image)
                     <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
                         <div class="flex items-center gap-3">
-                            <img src="{{ asset('storage/' . $profile->ekskul_bg_image) }}" alt="Background Ekskul" class="w-24 h-14 rounded-lg object-cover border border-slate-200">
+                            <img src="{{ Storage::disk('s3')->url($profile->ekskul_bg_image) }}" alt="Background Ekskul" class="w-24 h-14 rounded-lg object-cover border border-slate-200">
                             <span class="text-xs font-bold text-emerald-700">✓ Background aktif terpasang</span>
                         </div>
                         <label class="inline-flex items-center gap-1.5 text-xs text-red-600 font-semibold cursor-pointer">
@@ -223,7 +223,7 @@
                     'description' => $ekskul->description ?? '',
                     'image_position' => $ekskul->image_position ?? 'center',
                     'image_fit' => $ekskul->image_fit ?? 'cover',
-                    'gallery' => collect($ekskul->gallery ?? [])->map(fn($p) => ['path' => $p, 'url' => asset('storage/' . $p)])->values(),
+                    'gallery' => collect($ekskul->gallery ?? [])->map(fn($p) => ['path' => $p, 'url' => Storage::disk('s3')->url($p)])->values(),
                 ],
             ];
         @endphp
@@ -231,7 +231,7 @@
             <div>
                 <div class="relative bg-[#0B1E3B] overflow-hidden flex items-center justify-center card-media-ekskul">
                     @if($ekskul->image)
-                    <img src="{{ asset('storage/' . $ekskul->image) }}"
+                    <img src="{{ Storage::disk('s3')->url($ekskul->image) }}"
                         alt="Kegiatan {{ $ekskul->name }}"
                         @class([
                             'w-full h-full',
@@ -248,7 +248,7 @@
                 <div class="px-5 pb-4 relative {{ $ekskul->logo ? '' : 'pt-4' }}">
                     @if($ekskul->logo)
                     <div class="-mt-7 mb-2.5 rounded-2xl bg-white shadow-md border border-slate-200 flex items-center justify-center overflow-hidden p-1.5" style="width: 52px; height: 52px;">
-                        <img src="{{ asset('storage/' . $ekskul->logo) }}" alt="Logo {{ $ekskul->name }}" class="w-full h-full object-contain">
+                        <img src="{{ Storage::disk('s3')->url($ekskul->logo) }}" alt="Logo {{ $ekskul->name }}" class="w-full h-full object-contain">
                     </div>
                     @endif
                     <h3 class="font-bold text-lg text-[#0B1E3B] clamp-1 safe-wrap">{{ $ekskul->name }}</h3>

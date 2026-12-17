@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Portal;
 
+
 use App\Http\Controllers\Controller;
 use App\Models\Teacher;
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ class TeacherController extends Controller
         $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('photo')) {
-            $validated['photo'] = $request->file('photo')->store('teachers', 'public');
+            $validated['photo'] = $request->file('photo')->store('teachers', 's3');
         }
 
         Teacher::create($validated);
@@ -50,9 +51,10 @@ class TeacherController extends Controller
 
         if ($request->hasFile('photo')) {
             if ($teacher->photo) {
-                Storage::disk('public')->delete($teacher->photo);
+                Storage::disk('s3')->delete($teacher->photo);
             }
-            $validated['photo'] = $request->file('photo')->store('teachers', 'public');
+
+            $validated['photo'] = $request->file('photo')->store('teachers', 's3');
         }
 
         $teacher->update($validated);
@@ -63,8 +65,9 @@ class TeacherController extends Controller
     public function destroy(Teacher $teacher)
     {
         if ($teacher->photo) {
-            Storage::disk('public')->delete($teacher->photo);
+            Storage::disk('s3')->delete($teacher->photo);
         }
+
         $teacher->delete();
 
         return back()->with('success', 'Data guru berhasil dihapus.');

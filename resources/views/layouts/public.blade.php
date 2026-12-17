@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', $profile->school_name ?? 'SMP Pelita Sriwijaya Palembang')</title>
     @if($profile?->school_logo)
-        <link rel="icon" href="{{ asset('storage/' . $profile->school_logo) }}">
+        <link rel="icon" href="{{ Storage::disk('s3')->url($profile->school_logo) }}">
     @endif
     @php
         $selectedFont =$profile?->font_family ?? 'Plus Jakarta Sans';
@@ -143,7 +143,7 @@
         <div class="site-container h-20 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-3">
                 @if($profile?->school_logo)
-                    <img src="{{ asset('storage/' . $profile->school_logo) }}"
+                    <img src="{{ Storage::disk('s3')->url($profile->school_logo) }}"
                          alt="Logo {{ $profile->school_name }}"
                          class="w-12 h-12 object-contain bg-transparent shrink-0">
                 @else
@@ -201,7 +201,7 @@
             <div>
                 <div class="flex items-center gap-3 mb-4">
                     @if($profile?->school_logo)
-                        <img src="{{ asset('storage/' . $profile->school_logo) }}"
+                        <img src="{{ Storage::disk('s3')->url($profile->school_logo) }}"
                              alt="Logo Sekolah"
                              class="w-11 h-11 object-contain bg-transparent shrink-0">
                     @else

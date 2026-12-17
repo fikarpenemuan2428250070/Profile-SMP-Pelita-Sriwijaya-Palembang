@@ -17,9 +17,9 @@
         <article class="lg:col-span-8 bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm h-[680px] sm:h-[740px] flex flex-col">
             @if($post->image)
                 <div style="background-color: var(--color-primary);" class="w-full h-56 sm:h-72 md:h-80 bg-slate-900 overflow-hidden shrink-0">
-                    <img src="{{ asset('storage/' . $post->image) }}"
-                         alt="{{ $post->title }}"
-                         class="w-full h-full object-cover object-center">
+                    <img src="{{ Storage::disk('s3')->url($post->image) }}"
+     alt="{{ $post->title }}"
+     class="w-full h-full object-cover object-center">
                 </div>
             @endif
 
@@ -64,9 +64,9 @@
                         <a href="{{ route('public.posts.show', $recent->slug) }}" class="group flex items-start gap-3.5">
                             <div style="background-color: var(--color-primary);" class="w-20 h-16 rounded-xl overflow-hidden shrink-0 flex items-center justify-center">
                                 @if($recent->image)
-                                    <img src="{{ asset('storage/' . $recent->image) }}"
-                                         alt="{{ $recent->title }}"
-                                         class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-200">
+                                    <img src="{{ Storage::disk('s3')->url($recent->image) }}"
+     alt="{{ $recent->title }}"
+     class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-200">
                                 @else
                                     <span style="color: var(--color-accent);" class="text-[10px] font-bold uppercase px-1 text-center">PS</span>
                                 @endif
