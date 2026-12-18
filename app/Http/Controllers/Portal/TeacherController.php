@@ -27,6 +27,7 @@ class TeacherController extends Controller
         'upload_error' => $request->file('photo')?->getError(),
         'upload_size' => $request->file('photo')?->getSize(),
 ]);
+Log::info('UPLOAD GURU - MULAI VALIDASI');
         $validated = $request->validate([
             'name' => 'required|string|max:150',
             'nip' => 'nullable|string|max:50',
@@ -34,7 +35,7 @@ class TeacherController extends Controller
             'status' => 'required|string|max:50',
             'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:25600',
         ]);
-
+Log::info('UPLOAD GURU - VALIDASI LOLOS');
         $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('photo')) {
