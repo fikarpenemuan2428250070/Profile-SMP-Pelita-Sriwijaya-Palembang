@@ -38,8 +38,15 @@ class TeacherController extends Controller
         $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('photo')) {
-            $validated['photo'] = $request->file('photo')->store('teachers', 's3');
-        }
+    $photoPath = $request->file('photo')->store('teachers', 's3');
+
+    Log::info('UPLOAD GURU - HASIL STORAGE', [
+        'photo_path' => $photoPath,
+        'path_type' => gettype($photoPath),
+    ]);
+
+    $validated['photo'] = $photoPath;
+}
 
         Teacher::create($validated);
 
