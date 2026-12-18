@@ -39,6 +39,10 @@ class TeacherController extends Controller
 
         if ($request->hasFile('photo')) {
     Log::info('CEK KREDENSIAL S3', [
+        'config_cached' => app()->configurationIsCached(),
+'getenv_key_loaded' => (bool) getenv('AWS_ACCESS_KEY_ID'),
+'server_key_loaded' => isset($_SERVER['AWS_ACCESS_KEY_ID'])
+    && $_SERVER['AWS_ACCESS_KEY_ID'] !== '',
         'key_loaded' => filled(config('filesystems.disks.s3.key')),
         'secret_loaded' => filled(config('filesystems.disks.s3.secret')),
         'region' => config('filesystems.disks.s3.region'),
