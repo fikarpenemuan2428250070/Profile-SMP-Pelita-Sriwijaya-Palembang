@@ -38,6 +38,13 @@ class TeacherController extends Controller
         $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('photo')) {
+    Log::info('CEK KREDENSIAL S3', [
+        'key_loaded' => filled(config('filesystems.disks.s3.key')),
+        'secret_loaded' => filled(config('filesystems.disks.s3.secret')),
+        'region' => config('filesystems.disks.s3.region'),
+        'bucket' => config('filesystems.disks.s3.bucket'),
+    ]);
+
     $photoPath = $request->file('photo')->store('teachers', 's3');
 
     Log::info('UPLOAD GURU - HASIL STORAGE', [
