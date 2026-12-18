@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Portal;
 
-
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Models\Teacher;
 use Illuminate\Http\Request;
@@ -18,6 +18,15 @@ class TeacherController extends Controller
 
     public function store(Request $request)
     {
+        Log::info('UPLOAD GURU - REQUEST DITERIMA', [
+        'has_file' => $request->hasFile('photo'),
+        'file_present' => $request->file('photo') !== null,
+        'content_length' => $request->server('CONTENT_LENGTH'),
+        'content_type' => $request->header('Content-Type'),
+        'all_files' => array_keys($request->allFiles()),
+        'upload_error' => $request->file('photo')?->getError(),
+        'upload_size' => $request->file('photo')?->getSize(),
+]);
         $validated = $request->validate([
             'name' => 'required|string|max:150',
             'nip' => 'nullable|string|max:50',
